@@ -15,7 +15,14 @@ pipeline {
             }
         }
         stage('Unit tests') {
-            steps { sh 'mkdir -p reports && . .venv/bin/activate && pytest -q --junitxml=reports/test-results.xml' }
+            steps {
+                sh '''
+                    mkdir -p reports
+                    . .venv/bin/activate
+                    export PYTHONPATH="$WORKSPACE"
+                    python -m pytest -q --junitxml=reports/test-results.xml
+                '''
+            }
         }
         stage('Build Docker image') {
             steps { sh 'docker build -t $IMAGE_NAME:$IMAGE_TAG .' }
