@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    image: devops-flask-app:local
+    container_name: devops-flask-app
+    ports:
+      - "5000:5000"
+    environment:
+      APP_VERSION: "1.0.0"
+      APP_ENV: "docker"
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    container_name: devops-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - web
+    restart: unless-stopped
