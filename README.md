@@ -216,3 +216,16 @@ This project uses Prometheus and Grafana for application monitoring.
 | Terraform | Validated |
 
 **Note:** AWS EC2 deployment is not performed. Terraform configuration was validated locally.
+## Project Screenshots
+
+### Grafana Monitoring Dashboard
+![Grafana Dashboard](screenshots/grafana-dashboard.png)
+
+### Jenkins CI/CD Pipeline
+![Jenkins Success](screenshots/jenkins-success.png)
+
+### Kubernetes Deployment and HPA
+![Kubernetes HPA](screenshots/kubernetes-hpa.png)
+
+### Prometheus Monitoring
+![Prometheus Target](screenshots/prometheus-target.png)
