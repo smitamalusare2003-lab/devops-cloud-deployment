@@ -180,3 +180,39 @@ Never commit AWS credentials, access keys, or sensitive configuration files.
 | Flask Application | Completed and tested |
 | pytest | 4/4 tests passed |
 | GitHub | Code pushed
+## Monitoring & Observability
+
+This project uses Prometheus and Grafana for application monitoring.
+
+### Prometheus
+- Collects Flask application metrics.
+- Monitors HTTP requests.
+- Scrapes metrics from `/metrics`.
+- Scrape interval: 15 seconds.
+
+### Grafana
+- Visualizes Prometheus metrics.
+- Dashboard: DevOps Application Monitoring.
+- Panel: Total HTTP Requests.
+
+### Kubernetes Monitoring
+- Metrics Server collects CPU and memory usage.
+- Horizontal Pod Autoscaler (HPA) scales Flask pods.
+- Minimum replicas: 2
+- Maximum replicas: 5
+- CPU target: 70%
+
+## Final Verification
+
+| Component | Verification |
+|---|---|
+| Flask Health Check | Passed |
+| Jenkins CI/CD | Success |
+| Docker Build | Passed |
+| Kubernetes Deployment | 2/2 Pods Running |
+| HPA | Working |
+| Prometheus Target | UP (1) |
+| Grafana Dashboard | Working |
+| Terraform | Validated |
+
+**Note:** AWS EC2 deployment is not performed. Terraform configuration was validated locally.
