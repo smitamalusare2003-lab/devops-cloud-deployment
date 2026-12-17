@@ -39,15 +39,15 @@ resource "aws_instance" "app" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.instance_type
   vpc_security_group_ids = [aws_security_group.app.id]
-  user_data = <<-EOF_USERDATA
+  user_data              = <<-EOF_USERDATA
     #!/bin/bash
     set -eux
     apt-get update
     apt-get install -y docker.io
     systemctl enable --now docker
-    docker run -d --restart unless-stopped -p 5000:5000 -e APP_ENV=aws YOUR_DOCKERHUB_USERNAME/devops-flask-app:1.0.0
+    docker run -d --restart unless-stopped -p 5000:5000 -e APP_ENV=aws smitama/devops-flask-app:1.0.0
   EOF_USERDATA
-  tags = { Name = "devops-flask-demo" }
+  tags                   = { Name = "devops-flask-demo" }
 }
 output "public_ip" { value = aws_instance.app.public_ip }
 output "application_url" { value = "http://${aws_instance.app.public_ip}:5000" }

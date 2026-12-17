@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: flask-app
-          image: YOUR_DOCKERHUB_USERNAME/devops-flask-app:1.0.0
+          image: smitama/devops-flask-app:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
